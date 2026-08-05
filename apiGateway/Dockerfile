@@ -1,0 +1,5 @@
+FROM quay.io/quarkus/ubi-quarkus-micro-image:latest
+WORKDIR /work/
+COPY target/*-runner.jar /work/application.jar
+EXPOSE 8080
+CMD ["java","-jar","application.jar"]
