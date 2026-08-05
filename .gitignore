@@ -1,0 +1,35 @@
+# ===== Maven =====
+# Pasta gerada a cada build (apiGateway/target, cliente/target, etc.)
+target/
+*.jar
+*.war
+*.class
+
+# ===== Java =====
+*.log
+*.tmp
+
+# ===== VS Code =====
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+/C
+
+# ===== IntelliJ / Eclipse (caso alguém no time use) =====
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# ===== Sistema operacional =====
+.DS_Store
+Thumbs.db
+
+# ===== Variáveis de ambiente / segredos =====
+.env
+*.env.local
+
+# ===== Docker =====
+# (normalmente não precisa ignorar nada aqui, mas evita volumes locais
+# se você criar algum tipo db-data/ ou similar no docker-compose)

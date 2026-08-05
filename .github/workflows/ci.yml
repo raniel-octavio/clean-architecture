@@ -1,0 +1,73 @@
+# Local final deste arquivo no seu projeto: .github/workflows/ci.yml
+
+name: CI - Clean Architecture
+
+# Quando o pipeline roda:
+# - a cada push na branch main
+# - a cada Pull Request direcionado à main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+
+  # ============================================================
+  # PARTE CI (Integração Contínua)
+  # Roda em TODO push e TODO PR. Compila e testa cada serviço.
+  # Se algo falhar aqui, o pipeline para e o resto não executa.
+  # ============================================================
+
+  test-cliente:
+    name: CI - Testar serviço cliente
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Rodar testes (unitários, ArchUnit, integração)
+        working-directory: ./cliente
+        run: mvn test
+
+      - name: Gerar o .jar (só depois que os testes passarem)
+        working-directory: ./cliente
+        run: mvn package -DskipTests
+
+  test-apigateway:
+    name: CI - Testar serviço apiGateway
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Rodar testes
+        working-directory: ./apiGateway
+        run: mvn test
+
+      - name: Gerar o .jar
+        working-directory: ./apiGateway
+        run: mvn package -DskipTests
+
+  # ============================================================
+  # Sem CD por enquanto: o projeto ainda não é hospedado em
+  # lugar nenhum, então não faz sentido buildar/enviar imagens
+  # Docker no pipeline. Quando decidir hospedar (Docker Hub,
+  # AWS, servidor próprio, etc.), basta adicionar um novo job
+  # aqui, com "needs: [test-cliente, test-apigateway]" para só
+  # rodar depois que os testes passarem.
+  # ============================================================

@@ -1,0 +1,24 @@
+
+services:
+  clientes-db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: clientesdb
+    ports:
+      - "5432:5432"
+
+  clientes-app:
+    build: ./cliente
+    depends_on:
+      - clientes-db
+    ports:
+      - "8081:8081"
+
+  api-gateway:
+    build: ./apiGateway
+    depends_on:
+      - clientes-app
+    ports:
+      - "8080:8080"
