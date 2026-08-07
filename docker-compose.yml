@@ -1,4 +1,3 @@
-
 services:
   clientes-db:
     image: postgres:15
@@ -9,6 +8,15 @@ services:
     ports:
       - "5432:5432"
 
+  servico-db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: servicodb
+    ports:
+      - "5433:5432"   # porta diferente no host, container continua na 5432
+
   clientes-app:
     build: ./cliente
     depends_on:
@@ -16,9 +24,17 @@ services:
     ports:
       - "8081:8081"
 
+  servico-app:
+    build: ./servico
+    depends_on:
+      - servico-db
+    ports:
+      - "8082:8082"
+
   api-gateway:
     build: ./apiGateway
     depends_on:
       - clientes-app
+      - servico-app
     ports:
       - "8080:8080"

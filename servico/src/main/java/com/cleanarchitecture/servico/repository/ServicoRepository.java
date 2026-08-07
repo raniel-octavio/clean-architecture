@@ -1,6 +1,6 @@
-package com.cleanarchitecture.cliente.repository;
+package com.cleanarchitecture.servico.repository;
 
-import com.cleanarchitecture.cliente.model.Cliente;
+import com.cleanarchitecture.servico.model.Servico;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 
